@@ -1,0 +1,280 @@
+@import "tailwindcss";
+
+:root {
+  --oh-primary: #DE313B;
+  --oh-primary-hover: #C0242D;
+  --oh-dark: #171717;
+  --oh-obsidian: #000000;
+  --oh-card-dark: #111111;
+  --oh-cream: #F0E5DC;
+  --oh-paper: #FAF6F1;
+  --oh-muted-light: #B8AFA7;
+  --oh-muted-dark: #524B45;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--oh-dark);
+  color: var(--oh-dark);
+}
+
+body {
+  font-family: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  margin: 0;
+  background-color: var(--oh-dark);
+  color: var(--oh-dark);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Anton', Impact, sans-serif;
+  letter-spacing: 0.015em;
+}
+
+.font-script {
+  font-family: 'Caveat', cursive;
+}
+
+.font-body {
+  font-family: 'Lato', sans-serif;
+}
+
+/* Signature Duckbill-style monumental section display header */
+.monumental-heading {
+  font-family: 'Anton', Impact, sans-serif;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+
+/* Signature Duckbill sliding-fill framed CTA button */
+.btn-frame {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 34px;
+  font-family: 'Lato', sans-serif;
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 2px solid #FAF6F1;
+  color: #FAF6F1;
+  background: transparent;
+  overflow: hidden;
+  z-index: 1;
+  transition: color 0.35s ease, border-color 0.35s ease;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn-frame::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  bottom: 6px;
+  width: 48%;
+  background-color: var(--oh-primary);
+  z-index: -1;
+  transition: width 0.45s cubic-bezier(0.39, 0.58, 0.57, 1);
+}
+
+.btn-frame:hover::before,
+.btn-frame:focus-visible::before {
+  width: calc(100% - 12px);
+}
+
+.btn-frame-dark {
+  border-color: var(--oh-dark);
+  color: var(--oh-dark);
+}
+
+.btn-frame-dark::before {
+  background-color: var(--oh-primary);
+  width: 36%;
+}
+
+.btn-frame-dark:hover,
+.btn-frame-dark:focus-visible {
+  color: #FAF6F1;
+  border-color: var(--oh-dark);
+}
+
+.btn-frame-dark:hover::before,
+.btn-frame-dark:focus-visible::before {
+  width: calc(100% - 12px);
+}
+
+/* Continuous rotating circular text ring (Duckbill floatLetters signature) */
+@keyframes spinSlowRing {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.float-ring-spin {
+  animation: spinSlowRing 18s linear infinite;
+  will-change: transform;
+}
+
+/* Triple-row infinite alternating marquee (Duckbill localidades signature) */
+@keyframes marqueeSlide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-row-forward {
+  display: flex;
+  width: max-content;
+  animation: marqueeSlide 46s linear infinite;
+  will-change: transform;
+}
+
+.marquee-row-reverse {
+  display: flex;
+  width: max-content;
+  animation: marqueeSlide 52s linear infinite reverse;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-row-forward,
+.marquee-wrapper:hover .marquee-row-reverse {
+  animation-play-state: paused;
+}
+
+/* Hero pagination progress bar */
+@keyframes heroProgressFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.hero-progress-bar {
+  transform-origin: left center;
+  animation: heroProgressFill 10s linear forwards;
+}
+
+/* Duckbill right-aligned expanding line category tabs */
+.category-tab-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 12px 0;
+  text-align: right;
+  transition: color 0.35s ease;
+}
+
+.category-tab-line {
+  height: 3px;
+  width: 140px;
+  background-color: var(--oh-dark);
+  transition: width 0.65s cubic-bezier(0.22, 0.61, 0.36, 1), background-color 0.35s ease;
+}
+
+.category-tab-item:hover .category-tab-line {
+  width: 185px;
+  background-color: var(--oh-primary);
+}
+
+.category-tab-item.is-active .category-tab-line {
+  width: 240px;
+  background-color: var(--oh-primary);
+}
+
+@media (max-width: 1280px) {
+  .category-tab-line {
+    width: 90px;
+  }
+  .category-tab-item:hover .category-tab-line {
+    width: 125px;
+  }
+  .category-tab-item.is-active .category-tab-line {
+    width: 165px;
+  }
+}
+
+/* Scroll-triggered transitions (Duckbill slideRight, textJump, showUp) */
+.reveal-base {
+  opacity: 0;
+  transition:
+    transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.75s ease;
+  will-change: transform, opacity;
+}
+
+.reveal-slide-right {
+  transform: translate3d(-48px, 0, 0);
+}
+
+.reveal-slide-up {
+  transform: translate3d(0, 36px, 0);
+}
+
+.reveal-jump-left {
+  transform: translate3d(-16px, 32px, 0) rotate(-1.5deg);
+}
+
+.reveal-jump-right {
+  transform: translate3d(16px, 32px, 0) rotate(1.5deg);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotate(0deg);
+}
+
+/* Category content swap transition */
+@keyframes categoryFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.category-panel-enter {
+  animation: categoryFadeUp 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .float-ring-spin,
+  .marquee-row-forward,
+  .marquee-row-reverse,
+  .hero-progress-bar,
+  .category-panel-enter {
+    animation: none !important;
+  }
+  .reveal-base {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
