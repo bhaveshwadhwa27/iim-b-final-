@@ -1,0 +1,6 @@
+{
+  "name": "Oh Dough | Kala Ghoda, Mumbai",
+  "description": "Freshly baked cookies, small-batch artisan ice cream, and freshly brewed coffee from Oh Dough in Kala Ghoda, Fort, Mumbai.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
